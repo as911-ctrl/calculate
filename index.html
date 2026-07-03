@@ -1,34 +1,406 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>  
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Calculate</title>
-        <link rel="stylesheet" href="style.css"> 
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр Кирпича — Элитный облицовочный кирпич и клинкер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-        <section>
-    <h2>Calculator</h2>
 
-    <input id="num1" type="number" placeholder="First number">
-
-    <input id="num2" type="number" placeholder="Second number">
-
-    <button id="addBtn">+</button>
-    <button id="subBtn">-</button>
-    <button id="mulBtn">*</button>
-    <button id="divBtn">/</button>
-    <button id="clearBtn">Clear</button>
-    <button id="clearHistoryBtn">Clear History</button>
-
-    <p id="result">Result:</p>
-
-    <h3>History</h3>
-    <ul id="history"> </ul>
+    <!-- СТЕКЛЯННАЯ PREMIUM-ШАПКА -->
+    <header class="glass-header">
+    <a href="#" class="logo-container">
+    <!-- Подключаем вашу присланную картинку здания -->
+    <img src="img/logo-icon.png" alt="Центр Кирпича" class="header-logo-img">
     
- </section>
+    <!-- Текстовый блок названия и города -->
+    <div class="logo-text-block">
+        <div class="logo">ЦЕНТР<span>КИРПИЧА</span></div>
+        <div class="logo-city">Иркутск</div>
+    </div>
+</a>
+    <nav class="nav-menu">
+        <a href="#about">О компании</a>
+        <a href="#catalog">Популярные бренды</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#info">Информация</a> <!-- ДОБАВИЛИ ЭТОТ ПУНКТ -->
+        <a href="#testimonials">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-contacts">
+        <a href="tel:+73952707087" class="phone-link">+7 (3952) 707-087</a>
+        <a href="#booking" class="cta-btn"><span class="desktop-text">Заказать расчет</span></a>
+    </div>
+</header>
+    <!-- ГЛАВНЫЙ ЭКРАН С ДОМОМ И НЕОНОВОЙ ПОДСВЕТКОЙ -->
+<section class="hero-cinema">
+    <div class="hero-overlay-content">
+        
+        <!-- Левая колонка с текстом и кнопками -->
+        <div class="hero-text-side">
+            <h1>Профессиональный кирпич для любых архитектурных задач</h1>
+            <p class="hero-description">
+               Официальный дилер ведущих заводов в Иркутской области, Бурятии и Забайкалье. 
+               Поставки сертифицированного кирпича для высотных домов, загородных резиденций, 
+               заборов, гаражей, бань и специализированного печного клинкера напрямую с производства.
+            </p>
+            <div class="hero-buttons">
+               <a href="#catalog" class="btn-gradient">Смотреть продукцию</a>
+               <a href="#" class="btn-outline" id="open-calc-trigger">Рассчитать расход и смету</a>
+            </div>
+        </div>
 
-  <script src="script.js"></script> 
+        <!-- ПРАВАЯ КОЛОНКА: Наш пафосный PNG дом с подсветкой -->
+        <div class="hero-image-side">
+            <img src="img/hero-house.png" alt="Премиальный кирпичный дом" class="premium-house-img">
+        </div>
+
+    </div>
+</section>
 
 
+    <!-- 2. ИННОВАЦИОННАЯ СЕТКА BENTO (О компании и складах) -->
+    <section class="bento-section" id="advantages">
+    <div class="section-title">
+        <h2>Надежные стандарты вашего строительства</h2>
+        <p>18 лет опыта на рынке снабжения элитных объектов Иркутска, Улан-Удэ и Читы</p>
+    </div>
+
+    <!-- Обновленная премиальная Bento-сетка из 5 элементов -->
+    <div class="brick-bento-grid">
+        
+        <!-- Карточка 1 (БОЛЬШАЯ ШИРОКАЯ) -->
+        <div class="bento-card bento-wide">
+            <div class="bento-icon-circle">🏭</div>
+            <div class="bento-info">
+                <h3>Официальное дилерство заводов</h3>
+                <p>Эксклюзивный импортер и представитель Железногорского, Старооскольского заводов и немецкого бренда Recke Brickerei в регионе. Гарантия оригинального качества и прямых поставок без посредников.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 2 (Стандартная) -->
+        <div class="bento-card">
+            <div class="bento-icon-circle">❄️</div>
+            <div class="bento-info">
+                <h3>Бесплатное хранение</h3>
+                <p>Зафиксируйте зимнюю выгодную цену сейчас, а мы бесплатно сохраним ваш кирпич на теплом охраняемом складе до начала строительного сезона.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 3 (Стандартная) -->
+        <div class="bento-card">
+            <div class="bento-icon-circle">🚗</div>
+            <div class="bento-info">
+                <h3>Шоу-рум в ЖК "Затон"</h3>
+                <p>Удобная парковка, комфортная атмосфера. Вы можете лично оценить фактуру, цвет и сколы более чем 300 видов кирпича.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 4 (Стандартная) -->
+        <div class="bento-card bento-wide">
+            <div class="bento-icon-circle">🚛</div>
+            <div class="bento-info">
+                <h3>Собственная бережная логистика</h3>
+                <p>Доставляем продукцию длинномерами и манипуляторами. Гарантируем идеальную сохранность граней и углов премиального кирпича при разгрузке на вашем объекте.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 5 (НОВАЯ - БОЛЬШАЯ ШИРОКАЯ) -->
+        <div class="bento-card bento-wide">
+            <div class="bento-icon-circle">💰</div>
+            <div class="bento-info">
+                <h3>Лучшие цены на кирпич в Иркутске</h3>
+                <p>За счет организованной собственной системы прямых поставок, эксклюзивных контрактов с производителями и оптимизированной логистики, я предлагаю самые выгодные ценовые условия в Иркутской области, Бурятии и Забайкалье.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- 3. КАТАЛОГ ПОПУЛЯРНЫХ БРЕНДОВ (Аккуратные карточки) -->
+  <section class="premium-catalog-section" id="catalog">
+    <div class="section-title">
+        <h2>Премиальный ассортимент</h2>
+        <p>Выбор лучших архитекторов и застройщиков Иркутска, Улан-Удэ и Читы</p>
+    </div>
+    
+    <!-- Изолированная сетка, которая выстроит ровно 4 карточки в один ряд -->
+    <div class="showcase-grid">
+        
+        <!-- Карточка 1 -->
+        <div class="showcase-card">
+            <div class="showcase-img-box">
+                <div class="brick-texture-overlay"></div>
+                <span class="brick-fallback-icon">🧱</span>
+            </div>
+            <div class="showcase-info">
+                <span class="showcase-meta">Антрацит • М-150 • Германия/РФ</span>
+                <h3>Recke Brickerei Модформат</h3>
+                <p>Стильный, утонченный формат. Клинкерное качество создает уникальный благородный перелив фасада.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="showcase-card">
+            <div class="showcase-img-box">
+                <div class="brick-texture-overlay"></div>
+                <span class="brick-fallback-icon">🧱</span>
+            </div>
+            <div class="showcase-info">
+                <span class="showcase-meta">Флэш-обжиг • М-200 • Старый Оскол</span>
+                <h3>Старооскольский кирпич</h3>
+                <p>Проверен временем. Лучший облицовочный кирпич, эталон долговечности коттеджного строительства.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="showcase-card">
+            <div class="showcase-img-box">
+                <div class="brick-texture-overlay"></div>
+                <span class="brick-fallback-icon">🧱</span>
+            </div>
+            <div class="showcase-info">
+                <span class="showcase-meta">Баварская кладка • М-150 • ЖКЗ</span>
+                <h3>Железногорский Ригель 500</h3>
+                <p>Уникальный длинный формат 500х85х45 мм. Неповторимый дизайн современного европейского дома.</p>
+            </div>
+        </div>
+
+        <!-- НОВАЯ Карточка 4 (Сбалансировала ряд до 4-х штук) -->
+        <div class="showcase-card">
+            <div class="showcase-img-box">
+                <div class="brick-texture-overlay"></div>
+                <span class="brick-fallback-icon">🧱</span>
+            </div>
+            <div class="showcase-info">
+                <span class="showcase-meta">Клинкер • М-300 • Европа</span>
+                <h3>Элитный клинкер Roben</h3>
+                <p>Истинный европейский клинкер экстра-прочности. Обладает практически нулевым водопоглощением и идеальной фактурой.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Кнопка под общий стиль клинкерного обжига -->
+    <div class="catalog-action-block">
+        <a href="#booking" class="btn-view-all">Открыть весь каталог</a>
+    </div>
+</section>
+
+    <!-- 4. ОТЗЫВЫ КЛИЕНТОВ И СТРОИТЕЛЕЙ (С аватарками) -->
+   <section class="premium-testimonials-section" id="testimonials">
+    <!-- Выравниваем заголовок по левому краю под общий стиль сайта -->
+    <div class="testimonials-header-block">
+        <h2>Что говорят застройщики</h2>
+        <p>Отзывы частных клиентов и крупных строительных компаний Иркутской области, Бурятии и Читы</p>
+    </div>
+    
+    <!-- Сетка, которая выстроит 6 премиум-карточек по 3 в ряд -->
+    <div class="reviews-bento-grid">
+        
+        <!-- Отзыв 1 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Заказывал баварскую кладку "Пятый Элемент". Кирпич пришел идеальный, ни одного скола благодаря бережной доставке Центра Кирпича. Зимнее хранение реально бесплатное, забрал на объект в мае.»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">🏗️</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Руслан</h4>
+                    <span>Частный застройщик (ЖК Лисиха)</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Отзыв 2 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Работаем с ребятами уже 5 лет. Поставляют Старооскольский кирпич на наши объекты "под ключ". Менеджеры с опытом 18 лет рассчитывают объемы до кирпичика, сметы всегда честные и прозрачные.»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">🏢</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Игорь Валентинович</h4>
+                    <span>ГК "СтройТехПроект"</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Отзыв 3 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Для загородной резиденции заказывал здесь кирпич Recke Brickerei флэш-обжиг. Это просто шедевр архитектуры! Качество высшего уровня, переливы на солнце нереальные. Спасибо за сервис.»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">🏡</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Владимир</h4>
+                    <span>Владелец дома (п. Молодежный)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзыв 4 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Лучшие цены на клинкер в Иркутске. Проверил лично 4 компании, здесь условия вне конкуренции за счет прямой логистики с заводов. Шоу-рум в ЖК "Затон" шикарный, помогли выбрать фактуру.»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">📊</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Алексей</h4>
+                    <span>Инвестор (Строительство в Ангарске)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзыв 5 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Срочно потребовался ригельный кирпич длинного формата. Оперативно организовали доставку манипулятором прямо в Улан-Удэ. Всё разгрузили бережно, углы целые. Будем сотрудничать дальше!»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">🚛</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Баир</h4>
+                    <span>ООО "БайкалИнвестСтрой"</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзыв 6 -->
+        <div class="review-brick-card">
+            <div class="stars-gold">★★★★★</div>
+            <p class="review-brick-text">«Очень доволен подходом. Менеджер вел объект от первого звонка до финальной разгрузки поддонов. Помогли рассчитать объем с точностью до штуки, сэкономил кучу денег на запасе.»</p>
+            <div class="reviewer-brick-info">
+                <div class="avatar-circle">🧔</div>
+                <div class="reviewer-brick-meta">
+                    <h4>Михаил</h4>
+                    <span>Индивидуальный застройщик</span>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+
+    <!-- 5. КОМПАКТНАЯ ПРЕМИУМ-ФОРМА ЗАПИСИ (С ТГ-БОТОМ В БУДУЩЕМ) -->
+    <div class="premium-booking">
+    <form>
+        <div class="booking-field">
+            <input type="text" placeholder="Ваше ФИО" required>
+        </div>
+        <div class="booking-field">
+            <input type="tel" placeholder="Номер телефона" required>
+        </div>
+        
+        <!-- ДОБАВИЛИ КЛАСС with-arrow СЮДА -->
+        <div class="booking-field with-arrow">
+            <select required>
+                <option value="" disabled selected>Какой кирпич интересует?</option>
+                <option value="recke">Recke Brickerei</option>
+                <option value="oskol">Старооскольский кирпич</option>
+                <option value="zheleznogorsk">Железногорский ригель</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="booking-submit">Получить смету</button>
+    </form>
+</div>
+    <!-- 6. КОНТАКТЫ (Иркутск и Улан-Удэ) -->
+   <section id="contacts" class="contacts-section">
+    <h2>Наши офисы и склады</h2>
+    
+    <div class="premium-contacts-grid">
+        
+        <!-- Карточка 1: Иркутск + Время работы -->
+        <div class="contact-brick-item">
+            <span class="brick-icon-circle">📍</span>
+            <div class="contact-meta-text">
+                <h4>Шоу-рум Иркутск</h4>
+                <span>ул. Набережная Иркута 21, ЖК "ЗАТОН"</span>
+                <!-- Пафосная строчка режима работы -->
+                <p class="work-time-badge">🕒 Пн-Пт: 09:00 - 18:00 | Сб: 10:00 - 15:00</p>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Улан-Удэ + Время работы -->
+        <div class="contact-brick-item">
+            <span class="brick-icon-circle">📍</span>
+            <div class="contact-meta-text">
+                <h4>Склад Улан-Удэ</h4>
+                <span>ул. Забайкальская, 23</span>
+                <p class="work-time-badge">🕒 Пн-Пт: 09:00 - 17:00 | Сб-Вс: Выходной</p>
+            </div>
+        </div>
+
+        <div class="contact-brick-item">
+            <span class="brick-icon-circle">📞</span>
+            <div class="contact-meta-text">
+                <h4>Отдел продаж</h4>
+                <a href="tel:+73952707087" class="contact-link-val">+7 (3952) 707-087</a>
+            </div>
+        </div>
+
+        <div class="contact-brick-item">
+            <span class="brick-icon-circle">✉️</span>
+            <div class="contact-meta-text">
+                <h4>Электронная почта</h4>
+                <a href="mailto:info@centrk.ru" class="contact-link-val">info@centrk.ru</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ВСТРАИВАЕМ БОЛЬШУЮ СОВРЕМЕННУЮ КАРТУ (Яндекс.Карты) -->
+    <!-- Мы используем официальный конструктор карт. Контент автоматически подстроится -->
+    <div class="premium-map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d39050.24744568739!2d104.25102955981808!3d52.286228932725244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5da83b4fd4a5a10b%3A0xeed301889867f6ac!2zMTMwINCa0LLQsNGA0YLQsNC7!5e0!3m2!1sru!2skr!4v1782823237252!5m2!1sru!2skr"></iframe> 
+    </div>
+</section>
+
+<!-- (ФУТЕР) -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <p>© 2026 ООО "Центр Кирпича"</p>
+        <span>Премиальные фасады и клинкер</span>
+    </div>
+</footer>
+<!-- ИНТАКТИВНОЕ ОКНО СМАРТ-КАЛЬКУЛЯТОРА -->
+<div class="calculator-modal" id="calcModal">
+    <div class="calc-box-content">
+        <!-- Кнопка закрытия окна -->
+        <button class="close-calc-btn" id="closeCalc">&times;</button>
+        
+        <h3>Расчет стоимости материала</h3>
+        <p class="calc-subtitle">Выберите наименование кирпича и укажите необходимый объем</p>
+        
+        <div class="calc-form">
+            <!-- 1. Выбор наименования (с заложенными ценами) -->
+            <div class="calc-field">
+                <label>Выберите кирпич:</label>
+                <select id="brickSelect">
+                    <option value="0" disabled selected>-- Выберите вариант --</option>
+                    <option value="85">Recke Brickerei Модформат (85 ₽/шт)</option>
+                    <option value="38">Старооскольский кирпич (38 ₽/шт)</option>
+                    <option value="42">Железногорский Ригель 500 (42 ₽/шт)</option>
+                    <option value="95">Элитный клинкер Roben (95 ₽/шт)</option>
+                </select>
+            </div>
+            
+            <!-- 2. Ввод количества -->
+            <div class="calc-field">
+                <label>Количество (в штуках):</label>
+                <input type="number" id="brickQuantity" placeholder="Например: 5000" min="1">
+            </div>
+            
+            <!-- 3. КРУПНЫЙ ПАФОСНЫЙ ВЫВОД СУММЫ -->
+            <div class="calc-total-block">
+                <span>Предварительная стоимость:</span>
+                <div class="total-sum-val" id="totalSum">0 ₽</div>
+            </div>
+            
+            <button type="button" class="calc-send-btn">Зафиксировать цену и смету</button>
+        </div>
+    </div>
+</div>
+ <script src="script.js"></script>
 </body>
+</html>

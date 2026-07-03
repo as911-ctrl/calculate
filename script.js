@@ -1,193 +1,100 @@
-const num1 = document.getElementById("num1");
-const num2 = document.getElementById("num2");
+// ======================================================
+//  ЛОГИКА СМАРТ-КАЛЬКУЛЯТОРА ДЛЯ ВСЕХ ОБЪЕКТОВ
+// ======================================================
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Находим кнопку строго по её уникальному ID
+    const openCalcBtn = document.getElementById('open-calc-trigger'); 
+    const calcModal = document.getElementById('calcModal');
+    const closeCalcBtn = document.getElementById('closeCalc');
 
-const addBtn = document.getElementById("addBtn");
-const subBtn = document.getElementById("subBtn");
-const mulBtn = document.getElementById("mulBtn");
-const divBtn = document.getElementById("divBtn");
-const clearBtn = document.getElementById("clearBtn");
-const history = document.getElementById("history");
-const result = document.getElementById("result");
+    const brickSelect = document.getElementById('brickSelect');
+    const brickQuantity = document.getElementById('brickQuantity');
+    const totalSum = document.getElementById('totalSum');
 
-let lastOperation = "+";
-
- function getNumbers() {
-
-      if (num1.value.trim() === "" || num2.value.trim() === "") {
-         result.textContent = "Enter both numbers";
-         return null;
-      }
-   
-        const number1 = Number(num1.value);
-        const number2 = Number(num2.value);
-
-        if (isNaN(number1) || isNaN(number2)) {
-            result.textContent = "Enter valid numbers";
-            return null;
-        }
-     return { number1, number2 };
-  } 
-
-  function addToHistory(text) {
-   const lastItem = history.lastElementChild;
-
-   if (
-      lastItem &&
-      lastItem.querySelector("span").textContent === text
-   ) {
-      return;
-   }
-
-   const li = createHistoryItem(text);
-
-   history.appendChild(li);
-
-   saveHistory();
-  }
-
-  function createHistoryItem(text) {
-   const li = document.createElement("li");
-
-   const span = document.createElement("span");
-   span.textContent = text;
-
-   const deleteBtn = document.createElement("button");
-   deleteBtn.textContent = "🗑";
-
-   deleteBtn.addEventListener("click", () => {
-      li.remove();
-      saveHistory();
-   });
-
-   li.appendChild(span);
-   li.appendChild(deleteBtn);
-   return li;
-
-  }
-
-  function saveHistory() {
-   const items = [];
-
-   const historyItems = history.querySelectorAll("li");
-
-   for (let i = 0; i < historyItems.length; i++) {
-      items.push(historyItems[i].querySelector("span").textContent);
-   }
-
-   localStorage.setItem("calculatorHistory", JSON.stringify(items)); // save data in browser
- }
-
-
-  function loadHistory() {
-   const savedHistory = 
-      JSON.parse(localStorage.getItem("calculatorHistory")) || [];
-
-   for (let i = 0; i < savedHistory.length; i++) {
-      const li = createHistoryItem(savedHistory[i]);
-      history.appendChild(li);
-
-   }  
-  }
-
-  function calculate(operation) {
-   const numbers = getNumbers();
-
-   if (!numbers) return;
-
-   const { number1, number2 } = numbers
-
-   let resultValue;
-
-   switch (operation) {
-     case "+":
-        resultValue = number1 + number2;
-        break;
-
-     case "-":
-        resultValue = number1 - number2;
-        break;
-
-     case "*":
-        resultValue = number1 * number2;
-        break;
-
-     case "/":
-        if (number2 === 0) {
-        result.textContent = "Cannot divide by zero";
+    // ТЕСТОВАЯ ПРОВЕРКА ДЛЯ ВАС: если в консоли браузера вылетит ошибка, мы сразу поймем
+    if (!openCalcBtn) {
+        console.error("Критическая ошибка: Кнопка с id='open-calc-trigger' не найдена в HTML!");
         return;
+    }
+
+    // 1. СТРОГОЕ ОТКРЫТИЕ ОКНА ПРИ КЛИКЕ
+    openCalcBtn.addEventListener('click', (e) => {
+        e.preventDefault(); // Запрещаем странице прыгать вверх или обновляться
+        if (calcModal) {
+            calcModal.classList.add('active'); // Зажигаем окно на экране
         }
+    });
 
-        resultValue = number1 / number2;
-        break;
-   }
+    // 2. ЗАКРЫТИЕ ОКНА ПО КРЕСТИКУ
+    if (closeCalcBtn) {
+        closeCalcBtn.addEventListener('click', () => {
+            calcModal.classList.remove('active');
+        });
+    }
 
-   if (!Number.isInteger(resultValue)) {
+    // ЗАКРЫТИЕ ОКНА ПО КЛИКУ МИМО НЕГО
+    if (calcModal) {
+        calcModal.addEventListener('click', (e) => {
+            if (e.target === calcModal) calcModal.classList.remove('active');
+        });
+    }
 
-   resultValue = Number(resultValue.toFixed(2));
-   }
+    // 3. МАТЕМАТИЧЕСКИЙ ПЕРЕСЧЕТ СУММЫ НА ЛЕТУ
+    function calculateCost() {
+        if (!brickSelect || !brickQuantity || !totalSum) return;
+        
+        const pricePerPiece = parseInt(brickSelect.value) || 0; 
+        const quantity = parseInt(brickQuantity.value) || 0;    
+        const total = pricePerPiece * quantity; 
+        
+        // Красивое разделение тысяч пробелами
+        totalSum.textContent = total.toLocaleString('ru-RU') + ' ₽';
+    }
 
-   result.textContent = `Result: ${resultValue}`;
-
-   addToHistory(
-      `${number1} ${operation} ${number2} = ${resultValue}`
-   );
-
-  }
-
-clearBtn.addEventListener("click", () => {
-   num1.value = "";
-   num2.value = "";
-   result.textContent = "";
-   history.innerHTML = "";
-   localStorage.removeItem("calculatorHistory");
-   lastOperation = "+";
-   num1.focus();
+    if (brickSelect && brickQuantity) {
+        brickSelect.addEventListener('change', calculateCost);
+        brickQuantity.addEventListener('input', calculateCost);
+    }
 });
 
-function handleEnter(event) {
-   if (event.key !== "Enter") {
-      return;
-   }
-      calculate(lastOperation);
-   }
+// ======================================================
+//   ИНТЕРБУРГСКИЙ 3D-ПАРАЛЛАКС И ХОВЕР-ЭФФЕКТЫ
+// ======================================================
 
+document.addEventListener("DOMContentLoaded", () => {
+    const heroSection = document.querySelector('.hero-cinema');
+    const premiumHouse = document.querySelector('.premium-house-img');
 
-function setOperation(operation) {
-   lastOperation = operation;
-   calculate(operation);
-}
+    // Проверяем, что элементы первого экрана существуют и мы не на телефоне
+    if (heroSection && premiumHouse && window.innerWidth > 768) {
+        
+        heroSection.addEventListener('mousemove', (e) => {
+            // Находим координаты курсора мыши на первом экране
+            const width = heroSection.offsetWidth;
+            const height = heroSection.offsetHeight;
+            const mouseX = e.clientX - (heroSection.offsetLeft + width / 2);
+            const mouseY = e.clientY - (heroSection.offsetTop + height / 2);
 
-num1.addEventListener("keydown", handleEnter);
-num2.addEventListener("keydown", handleEnter);
+            // 1. МИКРО-ПАРАЛЛАКС ЗАДНЕГО ФОНА (Сетка швов смещается за мышкой)
+            const bgMoveX = (mouseX / width) * 15; // Максимальный сдвиг 15px
+            const bgMoveY = (mouseY / height) * 15;
+            heroSection.style.backgroundPosition = `${bgMoveX}px ${bgMoveY}px, ${bgMoveX}px ${bgMoveY}px, center center`;
 
-addBtn.addEventListener("click", () => setOperation("+"));
-subBtn.addEventListener("click", () => setOperation("-"));
-mulBtn.addEventListener("click", () => setOperation("*"));
-divBtn.addEventListener("click", () => setOperation("/"));
+            // 2. 3D-ОТКЛИК БОЛЬШОГО КИРПИЧНОГО ДОМА (Особняк плавно поворачивается лицом к курсору)
+            const houseRotateX = -(mouseY / height) * 10; // Наклон до 10 градусов
+            const houseRotateY = (mouseX / width) * 12;
+            
+            // Объединяем парение в воздухе со слежением за мышкой
+            premiumHouse.style.transform = `rotateX(${houseRotateX}deg) rotateY(${houseRotateY}deg) translateY(-6px)`;
+            premiumHouse.style.transition = "transform 0.1s ease-out";
+        });
 
-document.addEventListener("keydown", (event) => {
-   if (
-      document.activeElement !== num1 &&
-      document.activeElement !== num2
-   ) {
-      return;
-   }
-
-   switch (event.key) {
-      case "+": 
-       setOperation("+");
-       break;
-      case "-": 
-       setOperation("-");
-       break;
-      case "*": 
-       setOperation("*");
-       break;
-      case "/": 
-       setOperation("/");
-       break; 
-   }
+        // Когда мышка улетает с первого экрана — возвращаем дом в идеальное исходное состояние
+        heroSection.addEventListener('mouseleave', () => {
+            heroSection.style.backgroundPosition = "0px 0px, 0px 0px, center center";
+            premiumHouse.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+            premiumHouse.style.transition = "transform 0.6s ease";
+        });
+    }
 });
-
-loadHistory();
-  
